@@ -1,207 +1,383 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>By Jahodka – hry a materiály pro děti</title>
+<title>By Jahodka 🍓 – Hry a materiály pro děti</title>
 
 <style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
+:root {
+    --pink: #f5a9c5;
+    --dark-pink: #bd4778;
+    --purple: #8065b5;
+    --blue: #70b9df;
+    --yellow: #ffd76b;
+    --green: #8bc99b;
+    --ink: #49384d;
+    --muted: #776b7d;
+    --cream: #fffaf5;
+}
 
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-        background: #fff9fb;
-        color: #3f3440;
-        line-height: 1.6;
-    }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 65px 20px 75px;
+    background: linear-gradient(135deg, #f8b4cf, #e8a9d1 55%, #cbb6e9);
+}
+
+header::before,
+header::after {
+    content: "🍓";
+    position: absolute;
+    font-size: 85px;
+    opacity: .22;
+}
+
+header::before {
+    left: 8%;
+    top: 20px;
+    transform: rotate(-20deg);
+}
+
+header::after {
+    right: 9%;
+    bottom: 10px;
+    transform: rotate(20deg);
+}
+
+.logo {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 7vw, 68px);
+    font-weight: bold;
+    text-shadow: 0 3px 8px #9b557b44;
+}
+
+.subtitle {
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+    color: white;
+    font-size: clamp(17px, 3vw, 23px);
+    font-weight: bold;
+}
+
+.header-note {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 22px;
+    border-radius: 30px;
+    background: #ffffff55;
+    color: #75415f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 13px 15px;
+    background: white;
+    box-shadow: 0 3px 14px #49384d12;
+}
+
+nav a {
+    padding: 9px 17px;
+    border-radius: 25px;
+    color: var(--dark-pink);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .2s;
+}
+
+nav a:hover {
+    background: #fce4ee;
+    transform: translateY(-2px);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 22px;
+}
+
+.welcome {
+    max-width: 800px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.welcome h1 {
+    margin-bottom: 15px;
+    color: var(--dark-pink);
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: var(--dark-pink);
+    font-family: Georgia, serif;
+    font-size: clamp(26px, 4vw, 34px);
+}
+
+.section-heading p {
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-bottom: 75px;
+}
+
+.card {
+    padding: 28px 20px;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 7px 22px #49384d0d;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #49384d1b;
+}
+
+.card:nth-child(1) { border-color: #f7c4d6; }
+.card:nth-child(2) { border-color: #c9b9ee; }
+.card:nth-child(3) { border-color: #b8dfc2; }
+.card:nth-child(4) { border-color: #f7df9d; }
+
+.card-icon {
+    display: inline-flex;
+    width: 75px;
+    height: 75px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 13px;
+    border-radius: 24px;
+    background: #fff0f5;
+    font-size: 40px;
+}
+
+.card:nth-child(2) .card-icon { background: #f1ecff; }
+.card:nth-child(3) .card-icon { background: #eaf8ed; }
+.card:nth-child(4) .card-icon { background: #fff6db; }
+
+.card h3 {
+    margin-bottom: 8px;
+    color: var(--dark-pink);
+    font-size: 21px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.games-section {
+    margin: 0 -5px 65px;
+    padding: 45px 25px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #fff0f6, #f5f0ff 55%, #edf8ff);
+}
+
+.game-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    max-width: 820px;
+    margin: 22px auto;
+    padding: 25px;
+    border: 2px solid #f3d7e5;
+    border-radius: 25px;
+    background: white;
+    box-shadow: 0 7px 22px #49384d0d;
+    transition: .2s;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #49384d18;
+}
+
+.game-icon {
+    display: flex;
+    flex: 0 0 90px;
+    height: 90px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    background: #fff1d2;
+    font-size: 52px;
+}
+
+.game-info {
+    flex: 1;
+}
+
+.game-info h3 {
+    margin-bottom: 6px;
+    color: var(--dark-pink);
+    font-size: 22px;
+}
+
+.game-info p {
+    margin-bottom: 13px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.game-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #e9f6ec;
+    color: #397c4b;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.play-button {
+    display: inline-block;
+    padding: 11px 23px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #e96d9d, #bd4778);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 10px #bd477833;
+    transition: .2s;
+}
+
+.play-button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 15px #bd477855;
+}
+
+.coming {
+    margin-top: 25px;
+    color: var(--purple);
+    text-align: center;
+    font-weight: bold;
+}
+
+.about {
+    max-width: 820px;
+    margin: 0 auto 30px;
+    padding: 35px;
+    border-radius: 28px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 7px 22px #49384d0d;
+}
+
+.about h2 {
+    margin-bottom: 13px;
+    color: var(--dark-pink);
+    font-family: Georgia, serif;
+}
+
+.about p {
+    color: var(--muted);
+}
+
+footer {
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #bd4778, #8065b5);
+    color: white;
+    text-align: center;
+}
+
+footer strong {
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+footer p {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
     header {
-        background: linear-gradient(135deg, #f7b6c8, #e9a6c0);
-        padding: 55px 20px 65px;
-        text-align: center;
-    }
-
-    .logo {
-        font-family: Georgia, serif;
-        font-size: 52px;
-        font-weight: bold;
-        color: white;
-        letter-spacing: 1px;
-        text-shadow: 0 2px 5px rgba(0,0,0,0.12);
-    }
-
-    .subtitle {
-        margin-top: 12px;
-        color: white;
-        font-size: 21px;
+        padding: 50px 15px 55px;
     }
 
     nav {
-        background: white;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-        padding: 15px 20px;
-        text-align: center;
-        position: sticky;
-        top: 0;
-        z-index: 10;
+        gap: 2px;
+        padding: 9px 5px;
     }
 
     nav a {
-        display: inline-block;
-        margin: 5px 10px;
-        padding: 9px 16px;
-        color: #8f4d69;
-        text-decoration: none;
-        font-weight: bold;
-        border-radius: 20px;
-        transition: 0.2s;
-    }
-
-    nav a:hover {
-        background: #fbe1ea;
+        padding: 8px 10px;
+        font-size: 12px;
     }
 
     .container {
-        max-width: 1100px;
-        margin: auto;
-        padding: 55px 20px;
-    }
-
-    .welcome {
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto 55px;
-    }
-
-    .welcome h1 {
-        font-family: Georgia, serif;
-        font-size: 38px;
-        color: #8f4d69;
-        margin-bottom: 15px;
-    }
-
-    .welcome p {
-        font-size: 18px;
-        color: #665965;
-    }
-
-    h2 {
-        font-family: Georgia, serif;
-        text-align: center;
-        color: #8f4d69;
-        font-size: 30px;
-        margin-bottom: 30px;
-    }
-
-    .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 22px;
-        margin-bottom: 70px;
-    }
-
-    .card {
-        background: white;
-        border-radius: 20px;
-        padding: 30px 22px;
-        text-align: center;
-        box-shadow: 0 5px 18px rgba(100,60,80,0.10);
-        border: 1px solid #f3dbe4;
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(100,60,80,0.15);
-    }
-
-    .icon {
-        font-size: 45px;
-        margin-bottom: 12px;
-    }
-
-    .card h3 {
-        color: #8f4d69;
-        font-size: 21px;
-        margin-bottom: 8px;
-    }
-
-    .card p {
-        color: #756873;
-        font-size: 15px;
-    }
-
-    .games {
-        background: linear-gradient(135deg, #fff0f5, #fff8fb);
-        border-radius: 30px;
-        padding: 45px 25px;
-        margin-bottom: 60px;
+        padding: 38px 16px;
     }
 
     .game-card {
-        background: white;
-        border-radius: 18px;
-        padding: 25px;
-        margin: 15px auto;
-        max-width: 750px;
-        box-shadow: 0 4px 15px rgba(100,60,80,0.08);
-        display: flex;
-        align-items: center;
-        gap: 20px;
+        flex-direction: column;
+        text-align: center;
     }
 
     .game-icon {
-        font-size: 42px;
+        flex-basis: auto;
+        width: 90px;
     }
 
-    .game-card h3 {
-        color: #8f4d69;
-        margin-bottom: 5px;
+    .games-section {
+        padding: 35px 15px;
     }
 
-    .coming {
-        text-align: center;
-        color: #8f4d69;
-        font-style: italic;
-        margin-top: 25px;
+    .about {
+        padding: 25px 18px;
     }
-
-    footer {
-        background: #8f4d69;
-        color: white;
-        text-align: center;
-        padding: 30px 20px;
-        margin-top: 20px;
-    }
-
-    footer strong {
-        font-family: Georgia, serif;
-        font-size: 22px;
-    }
-
-    @media (max-width: 600px) {
-        .logo {
-            font-size: 40px;
-        }
-
-        .subtitle {
-            font-size: 17px;
-        }
-
-        .welcome h1 {
-            font-size: 30px;
-        }
-
-        .game-card {
-            flex-direction: column;
-            text-align: center;
-        }
-    }
+}
 </style>
 </head>
 
@@ -210,102 +386,92 @@
 <header>
     <div class="logo">By Jahodka 🍓</div>
     <div class="subtitle">Hry a materiály pro děti</div>
+    <div class="header-note">Učení může být dobrodružství! ✨</div>
 </header>
 
 <nav>
-    <a href="#materialy">Materiály</a>
-    <a href="#hry">Online hry</a>
-    <a href="#o-webu">O webu</a>
+    <a href="#materialy">📚 Materiály</a>
+    <a href="#hry">🎮 Online hry</a>
+    <a href="#o-webu">🍓 O webu</a>
 </nav>
 
 <main class="container">
 
     <section class="welcome">
-        <h1>Vítej u By Jahodka 🍓</h1>
+        <h1>Vítej ve světě By Jahodka! 🍓</h1>
         <p>
-            Místo plné nápadů, učebních materiálů a her,
-            které vznikají pro děti s radostí, fantazií a trochou jahodové magie.
+            Objevuj hravé učení, veselé nápady, interaktivní hry
+            a materiály, které dětem pomáhají učit se s radostí.
         </p>
     </section>
 
     <section id="materialy">
-        <h2>📚 Učební materiály</h2>
+        <div class="section-heading">
+            <h2>📚 Učební materiály</h2>
+            <p>Vyber si, co tě právě zajímá.</p>
+        </div>
 
         <div class="cards">
-
             <div class="card">
-                <div class="icon">🔢</div>
+                <div class="card-icon">🔢</div>
                 <h3>Matematika</h3>
-                <p>Počítání, násobilka, dělení, geometrie a matematické hry.</p>
+                <p>Počítání, násobilka, dělení, geometrie a matematické výzvy.</p>
             </div>
 
             <div class="card">
-                <div class="icon">📖</div>
+                <div class="card-icon">📖</div>
                 <h3>Český jazyk</h3>
-                <p>Čtení, psaní, gramatika, sloh a jazykové aktivity.</p>
+                <p>Čtení, psaní, gramatika, slovní zásoba a jazykové hry.</p>
             </div>
 
             <div class="card">
-                <div class="icon">🌿</div>
+                <div class="card-icon">🌿</div>
                 <h3>Prvouka</h3>
-                <p>Materiály a aktivity pro poznávání světa kolem nás.</p>
+                <p>Objevování přírody, lidí a světa kolem nás.</p>
             </div>
 
             <div class="card">
-                <div class="icon">🖨️</div>
+                <div class="card-icon">🖨️</div>
                 <h3>Materiály k tisku</h3>
-                <p>Pracovní listy, kartičky, hry a další materiály.</p>
+                <p>Pracovní listy, kartičky, hry a další pomůcky.</p>
             </div>
-
         </div>
     </section>
 
-    <section id="hry" class="games">
-        <h2>🎮 Online hry</h2>
-
-        <div class="game-card">
-            <div class="game-icon">🎲</div>
-            <div>
-                <h3>Moje online hry</h3>
-                <p>
-                    Tady budou postupně přibývat interaktivní hry,
-                    kvízy a aktivity, které si společně vytvoříme.
-                </p>
-            </div>
+    <section id="hry" class="games-section">
+        <div class="section-heading">
+            <h2>🎮 Online hry</h2>
+            <p>Hraj, objevuj a uč se novým věcem!</p>
         </div>
 
         <div class="game-card">
-            <div class="game-icon">👹</div>
-            <div>
-                <h3>Příšerkové hry</h3>
+            <div class="game-icon">🎅</div>
+            <div class="game-info">
+                <span class="game-tag">MATEMATIKA · VÁNOČNÍ HRA</span>
+                <h3>Mikulášský matematický souboj</h3>
                 <p>
-                    Hry inspirované příšerkami a dobrodružstvím
-                    pro malé školáky.
+                    Vydej se do matematického souboje s Mikulášem
+                    a ukaž, co všechno umíš!
                 </p>
-            </div>
-        </div>
-
-        <div class="game-card">
-            <div class="game-icon">🔷</div>
-            <div>
-                <h3>Matematické hry</h3>
-                <p>
-                    Počítání, násobilka, geometrie, kvízy
-                    a matematické výzvy.
-                </p>
+                <a class="play-button"
+                   href="mikulassky_matematicky_souboj_final.html"
+                   target="_blank" rel="noopener">
+                    ▶ SPUSTIT HRU
+                </a>
             </div>
         </div>
 
         <div class="coming">
-            ✨ Další hry budou postupně přibývat.
+            ✨ Další hry a dobrodružství už se připravují!
         </div>
     </section>
 
-    <section id="o-webu" class="welcome">
+    <section id="o-webu" class="about">
         <h2>🍓 O By Jahodka</h2>
         <p>
-            Tento web vzniká jako místo, kde budou všechny hry,
-            aktivity a materiály přehledně pohromadě.
+            By Jahodka je místo plné hravých nápadů,
+            vzdělávacích materiálů a online her pro děti.
+            Vše vzniká s radostí, fantazií a trochou jahodové magie.
         </p>
     </section>
 
@@ -313,8 +479,8 @@
 
 <footer>
     <strong>By Jahodka 🍓</strong>
-    <br>
-    Hry a materiály pro děti
+    <p>Hry a materiály pro děti</p>
+    <p>Učení s radostí a fantazií ✨</p>
 </footer>
 
 </body>
